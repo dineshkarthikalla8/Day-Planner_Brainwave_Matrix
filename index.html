@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Day Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <button id="viewHistoryBtn" class="btn">🕘 View History</button>
+      <h2 id="userGreeting">Welcome, <span id="userEmail">User</span></h2>
+      <div class="right-buttons">
+        <button id="toggleDarkMode" class="btn">🌙 Dark Mode</button>
+        <button id="logoutBtn" class="btn red">🚪 Logout</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <label for="datePicker">📅 Select Date:</label>
+      <input type="date" id="datePicker" />
+    </section>
+
+    <section class="card">
+      <h3>📋 Tasks</h3>
+      <input type="text" id="taskInput" placeholder="Enter task..." />
+      <select id="taskTag">
+        <option value="General">🏷️ General</option>
+        <option value="Work">🏢 Work</option>
+        <option value="School">🏫 School</option>
+        <option value="Home">🏠 Home</option>
+      </select>
+
+      <div class="task-filter">
+        <label>Filter:</label>
+        <select id="filterTag">
+          <option value="All">All</option>
+          <option value="Work">Work</option>
+          <option value="School">School</option>
+          <option value="Home">Home</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+
+      <ul id="taskList"></ul>
+    </section>
+
+    <section class="card">
+      <h3>📝 Notes for <span id="notesDateLabel"></span></h3>
+      <textarea id="notesInput" rows="5" placeholder="Write your notes..."></textarea>
+    </section>
+
+    <section class="card center">
+      <button id="saveAllBtn" class="btn green">💾 Save Tasks & Notes</button>
+    </section>
+  </div>
+
+  <div id="notesModal" class="modal">
+    <div class="modal-content">
+      <span class="close" id="closeModal">&times;</span>
+      <h3>🗂️ Notes History</h3>
+      <div id="notesHistoryContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
